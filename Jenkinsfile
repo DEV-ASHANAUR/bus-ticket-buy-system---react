@@ -13,6 +13,7 @@ pipeline {
       when {
         anyOf {
           branch 'main'
+          changeRequest target: 'main'
         }
       }
       steps {
@@ -31,6 +32,7 @@ pipeline {
       when {
         anyOf {
           branch 'main'
+          changeRequest target: 'main'
         }
       }
       steps {
@@ -49,6 +51,7 @@ pipeline {
       when {
         anyOf {
           branch 'main'
+          changeRequest target: 'main'
         }
       }
       steps {
@@ -67,6 +70,7 @@ pipeline {
       when {
         anyOf {
           branch 'main'
+          changeRequest target: 'main'
         }
       }
       steps {
@@ -76,7 +80,7 @@ pipeline {
           branch="${branch#origin/}"
           mkdir -p results
           export ATHENA_ACA_RESULT_FILE="results/sca.json"
-          npx --yes athena-aca@0.1.7 ci scan --repository-type jenkins --repository-url "$GIT_URL" --modules sca --branch "$branch" --commit-sha "$GIT_COMMIT"
+          npx --yes athena-aca@0.1.7 ci scan --repository-type jenkins --repository-url "$GIT_URL" --modules sca --branch "$branch" --commit-sha "$GIT_COMMIT" --gate sca=high
           '''
         }
       }
@@ -85,6 +89,7 @@ pipeline {
       when {
         anyOf {
           branch 'main'
+          changeRequest target: 'main'
         }
       }
       steps {
