@@ -13,6 +13,7 @@ pipeline {
       when {
         anyOf {
           branch 'main'
+          changeRequest target: 'main'
         }
       }
       steps {
@@ -31,6 +32,7 @@ pipeline {
       when {
         anyOf {
           branch 'main'
+          changeRequest target: 'main'
         }
       }
       steps {
@@ -49,6 +51,7 @@ pipeline {
       when {
         anyOf {
           branch 'main'
+          changeRequest target: 'main'
         }
       }
       steps {
@@ -67,6 +70,7 @@ pipeline {
       when {
         anyOf {
           branch 'main'
+          changeRequest target: 'main'
         }
       }
       steps {
@@ -85,6 +89,7 @@ pipeline {
       when {
         anyOf {
           branch 'main'
+          changeRequest target: 'main'
         }
       }
       steps {
